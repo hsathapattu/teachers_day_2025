@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ගුරු දින සැමරුම් ආරාධනය - RRSC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['SINHA-Samanala', 'Exo 2', 'Noto Sans Sinhala', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'accent-yellow': '#facc15',
+                        'dark-bg': '#000a29',
+                        'neon-blue': '#1a75ff',
+                        'neon-yellow': '#fff200',
+                        'modern-purple': '#8b5cf6',
+                        'modern-pink': '#ec4899',
+                        'modern-cyan': '#06b6d4',
+                        'modern-green': '#10b981',
+                        'modern-orange': '#f59e0b',
+                        'modern-teal': '#14b8a6',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%, 100%': { 'text-shadow': '0 0 10px #facc15, 0 0 20px #facc15, 0 0 30px #facc15' },
+                            '50%': { 'text-shadow': '0 0 20px #facc15, 0 0 40px #facc15, 0 0 60px #facc15' },
+                        },
+                        shimmer: {
+                            '0%': { 'transform': 'translateX(-100%)' },
+                            '100%': { 'transform': 'translateX(100%)' },
+                        },
+                        slideIn: {
+                            'from': { 'opacity': '0', 'transform': 'translateY(50px)' },
+                            'to': { 'opacity': '1', 'transform': 'translateY(0)' },
+                        },
+                        blinkCaret: {
+                            'from, to': { 'border-color': 'transparent' },
+                            '50%': { 'border-color': '#facc15' },
+                        },
+                        hologram: {
+                            '0%, 100%': { 'opacity': '0.8', 'transform': 'rotateX(0deg) rotateY(0deg) scale(1)' },
+                            '50%': { 'opacity': '1', 'transform': 'rotateX(2deg) rotateY(-2deg) scale(1.02)' },
+                        },
+                        scanline: {
+                            '0%': { 'background-position': '0% 0%' },
+                            '100%': { 'background-position': '0% 100%' },
+                        },
+                        glitch: {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-2px, 2px)' },
+                            '40%': { transform: 'translate(-2px, -2px)' },
+                            '60%': { transform: 'translate(2px, 2px)' },
+                            '80%': { transform: 'translate(2px, -2px)' },
+                            '100%': { transform: 'translate(0)' },
+                        },
+                        pulse: {
+                            '0%, 100%': { 'box-shadow': '0 0 0 0 rgba(250, 204, 21, 0.7)' },
+                            '50%': { 'box-shadow': '0 0 0 10px rgba(250, 204, 21, 0)' }
+                        },
+                        gridMove: {
+                            '0%': { 'background-position': '0 0' },
+                            '100%': { 'background-position': '40px 40px' }
+                        },
+                        orbPulse: {
+                            '0%, 100%': { 'transform': 'scale(1)', 'opacity': '0.8' },
+                            '50%': { 'transform': 'scale(1.1)', 'opacity': '1' },
+                        },
+                        fadeIn: {
+                            '0%': { 'opacity': '0' },
+                            '100%': { 'opacity': '1' }
+                        },
+                        loadBarShimmer: {
+                            '0%': { 'background-position': '-200px 0' },
+                            '100%': { 'background-position': '200px 0' }
+                        },
+                        colorWave: {
+                            '0%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                            '100%': { 'background-position': '0% 50%' }
+                        },
+                        float: {
+                            '0%, 100%': { 'transform': 'translateY(0px)' },
+                            '50%': { 'transform': 'translateY(-20px)' }
+                        },
+                        bounce: {
+                            '0%, 20%, 53%, 80%, 100%': { 'transform': 'translate3d(0,0,0)' },
+                            '40%, 43%': { 'transform': 'translate3d(0,-30px,0)' },
+                            '70%': { 'transform': 'translate3d(0,-15px,0)' },
+                            '90%': { 'transform': 'translate3d(0,-4px,0)' }
+                        },
+                        morphBackground: {
+                            '0%': { 'border-radius': '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { 'border-radius': '30% 60% 70% 40% / 50% 60% 30% 60%' },
+                            '100%': { 'border-radius': '60% 40% 30% 70% / 60% 30% 70% 40%' }
+                        },
+                    },
+                    animation: {
+                        glow: 'glow 2s ease-in-out infinite',
+                        shimmer: 'shimmer 3s linear infinite',
+                        slideIn: 'slideIn 1s ease-in-out',
+                        blinkCaret: 'blinkCaret 0.75s step-end infinite',
+                        hologram: 'hologram 8s ease-in-out infinite',
+                        scanline: 'scanline 5s linear infinite',
+                        glitch: 'glitch 0.2s linear infinite',
+                        pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        gridMove: 'gridMove 20s linear infinite',
+                        orbPulse: 'orbPulse 4s ease-in-out infinite',
+                        fadeIn: 'fadeIn 1s ease-in-out',
+                        loadBarShimmer: 'loadBarShimmer 2s linear infinite',
+                        colorWave: 'colorWave 6s ease infinite',
+                        float: 'float 3s ease-in-out infinite',
+                        bounce: 'bounce 2s infinite',
+                        morphBackground: 'morphBackground 8s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Exo+2:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'SINHA-Samanala';
+            src: url('SINHA-Samanala-2012.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        /* සාමාන්‍ය මෝස්තර සහ අමතර animation effects */
+        body {
+            font-family: 'SINHA-Samanala', 'Exo 2', 'Noto Sans Sinhala', sans-serif;
+            background: linear-gradient(-45deg, #000a29, #1a0b4e, #2d1b69, #0f0c29);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ත්‍රිමාණ ජාලක පසුබිම */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(to right, rgba(250,204,21,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(250,204,21,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            animation: gridMove 20s linear infinite;
+        }
+
+        /* Scanline effect */
+        .scanline-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.05) 1px,
+                transparent 2px
+            );
+            animation: scanline 5s linear infinite;
+            z-index: 10;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 20, 70, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, rgba(0, 10, 40, 0.9) 50%, rgba(236, 72, 153, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(250, 204, 21, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+            transition: transform 0.1s ease-out;
+        }
+        .loading-bar-container {
+            width: 80%;
+            max-width: 400px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .loading-bar {
+            height: 100%;
+            background-color: #facc15;
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+            background-image: linear-gradient(
+                90deg,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0.5),
+                rgba(255,255,255,0)
+            );
+            background-size: 200px 100%;
+            background-repeat: no-repeat;
+            animation: loadBarShimmer 2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-white">
+    <div class="grid-bg"></div>
+    <div class="scanline-overlay"></div>
+
+    <div id="loader" class="flex flex-col items-center justify-center p-8 text-center transition-opacity duration-500 ease-out">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-accent-yellow mb-8 animate-glow animate-hologram animate-glitch">.=re Èk ieureu 2025</h1>
+        <div id="loader-poem" class="text-xl md:text-2xl text-white max-w-2xl whitespace-pre-wrap border-r-4 border-accent-yellow pr-1 animate-blinkCaret"></div>
+        <div class="loading-bar-container">
+            <div id="loading-bar" class="loading-bar"></div>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden container mx-auto p-4 md:p-12 relative z-20">
+        <div class="flex flex-col items-center justify-center text-center space-y-8">
+            <div class="w-48 h-48 rounded-full border-4 border-accent-yellow flex items-center justify-center shadow-2xl animate-hologram animate-float bg-gradient-to-br from-modern-purple via-primary-blue to-modern-cyan p-2 relative overflow-hidden animate-morphBackground">
+                <div class="absolute inset-0 rounded-full border-2 border-modern-teal animate-orbPulse"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-accent-yellow opacity-50 blur-sm animate-pulse"></div>
+                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white to-transparent opacity-20 animate-shimmer"></div>
+                <img src="Adobe Express - file.png" alt="RRSC Logo" class="w-full h-full object-contain relative z-10">
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-accent-yellow via-modern-orange to-modern-pink bg-clip-text text-transparent leading-tight tracking-wide animate-glow animate-hologram animate-bounce">.=re Èkh 2025</h1>
+            
+            <div class="bg-gradient-to-br from-primary-blue/20 via-modern-purple/10 to-modern-cyan/20 backdrop-blur-2xl rounded-3xl p-6 md:p-12 max-w-4xl w-full border border-white/20 shadow-2xl shadow-modern-purple/20 relative overflow-hidden transform transition-all duration-500 hover:scale-105 hover:shadow-accent-yellow/30 animate-slideIn">
+                <div class="invitation-text text-lg md:text-xl leading-relaxed space-y-6 relative z-10 text-white">
+                    <p class="font-semibold text-accent-yellow custom-font-size">wdorŒh .=re Nj;=ks</p>
+
+<style>
+    .custom-font-size {
+        font-size: 30px;
+    }
+</style>
+                    <p>
+                       Tn úiska wmf.a wOHdmksl  .ukg ,nd fok wiSñ; Yla;sh {dkh yd lemùu w.h lsÍu Wfoid frÔ rK;=x. úoHd úoHd fha  YsIH kdhl uKav,h úiska ixúOdkh lrkq nk .=re Èk ieureï W;aijh i|yd Tn ish¨‍ fokdgu b;d f.!rjfhka hq;=j wdrdOkd lrkafkuq'
+
+
+                    </p>
+                    <hr class="border-t border-accent-yellow opacity-30 my-4">
+                    <div class="bg-gradient-to-r from-modern-purple/30 via-modern-pink/20 to-modern-teal/30 backdrop-blur-xl p-4 md:p-6 rounded-2xl border border-white/30 animate-hologram shadow-lg shadow-modern-cyan/20">
+                        <h3 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-modern-cyan via-accent-yellow to-modern-green bg-clip-text text-transparent mb-4 text-center animate-colorWave">ieureï úia;r</h3>
+                        <p class="font-semibold text-center mb-2"><span class="text-modern-cyan">Èkh-</span> <span class="text-white">2025 Tlaf;daïn¾ 07 ^w.yrejdo&</span></p>
+                        <p class="font-semibold text-center mb-2"><span class="text-modern-pink">fõ,dj-</span> <span class="text-white">fm'j'  7'30 </span></p>
+                        <p class="font-semibold text-center"><span class="text-modern-green">ia:dkh-</span> <span class="text-white"> m%Odk /iaùï N+óh </span></p>
+                    </div>
+                    <hr class="border-t border-accent-yellow opacity-30 my-4">
+                    <p>
+                        Tn wm iuÕ tlaj lD;{;djfhka yd ieureïj,ska msreKq fuu úfYaI wjia:djg iyNd.S ùu wmg uy;a f.!rjhla jkq we;'
+                    </p>
+                    <p class="italic bg-gradient-to-r from-modern-purple via-accent-yellow to-modern-pink bg-clip-text text-transparent font-bold mt-8 animate-pulse text-center text-3xl md:text-4xl shadow-lg shadow-accent-yellow/50 border-2 border-accent-yellow/30 rounded-xl p-4 bg-gradient-to-br from-modern-purple/20 to-modern-pink/20 backdrop-blur-sm animate-glow">m%Odk wdrdOkh( mdif,a .re úÿy,am;s;=ñh</p>
+                    <p class="font-semibold mt-8">
+                        fuys§ wmf.a .=re foújreka fjkqfjka úfYaI olaI;d we.hSï l,d m%ix. iy ;j;a fndfyda foa bÈßm;a lsÍug wm n,dfmdfrd;a;= jkafkuq'
+                    </p>
+                    <p class="font-bold text-lg mt-10 bg-gradient-to-r from-accent-yellow via-modern-orange to-modern-pink bg-clip-text text-transparent text-center animate-glow">Tnf.a meñŒu wmf.a yoj;g wdf,dalhlsæ</p>
+                </div>
+                <div class="absolute inset-0 z-0 overflow-hidden rounded-3xl">
+                    <div class="absolute w-full h-full bg-gradient-to-tr from-transparent via-accent-yellow/10 to-transparent animate-shimmer"></div>
+                </div>
+            </div>
+
+            <p class="footer-text mt-8 text-lg md:text-xl bg-gradient-to-r from-modern-teal via-accent-yellow to-modern-cyan bg-clip-text text-transparent font-semibold tracking-wider animate-glow text-center">frÔ rK;=x. úoHd úoHd,h  YsIH kdhl uKav,h</p>
+        </div>
+    </main>
+
+    <script>
+        const body = document.body;
+        const loader = document.getElementById('loader');
+        const mainContent = document.getElementById('main-content');
+        
+        // Particle system for the background
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            body.appendChild(particle);
+
+            const size = Math.random() * 5 + 3;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            const duration = Math.random() * 2 + 1;
+            const endY = window.innerHeight;
+
+            // Animate particles to move up from the mouse position
+            particle.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                { transform: `translateY(-${endY}px)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'ease-out',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => particle.remove(), duration * 1000);
+        }
+
+        body.addEventListener('mousemove', (e) => {
+            createParticle(e.clientX, e.clientY);
+        });
+
+        // ලෝඩින් තිරයේ ඇති කවිය ටයිප් කිරීමේ ක්‍රියාවලිය
+        const poemLines = [
+            "wÿre ;eka msrekq f,dj",
+            "w;ruka jQ wmj",
+            "fidÿre ;eka fndfyda nj",
+            "fmkakqfha weÿre Tn",
+            "foõ f,dfjka ñysmsgg",
+            "meñ‚ foújre f,isk",
+            "nenf,hs wm yfoa",
+            "weÿre Tn ;re ú,i"
+        ];
+        let lineIndex = 0;
+        let charIndex = 0;
+        const loaderPoemElement = document.getElementById("loader-poem");
+        const loadingBarElement = document.getElementById("loading-bar");
+        const totalChars = poemLines.reduce((acc, line) => acc + line.length, 0) + (poemLines.length - 1) * 4; // Add a buffer for line breaks
+
+        function typeWriterLoader() {
+            if (lineIndex < poemLines.length) {
+                if (charIndex < poemLines[lineIndex].length) {
+                    loaderPoemElement.innerHTML += poemLines[lineIndex].charAt(charIndex);
+                    charIndex++;
+                    const currentProgress = poemLines.slice(0, lineIndex).reduce((acc, line) => acc + line.length + 4, 0) + charIndex;
+                    const progressPercentage = (currentProgress / totalChars) * 100;
+                    loadingBarElement.style.width = `${progressPercentage}%`;
+                    setTimeout(typeWriterLoader, 50);
+                } else {
+                    loaderPoemElement.innerHTML += '<br>';
+                    lineIndex++;
+                    charIndex = 0;
+                    setTimeout(typeWriterLoader, 400);
+                }
+            } else {
+                loaderPoemElement.style.borderRight = 'none';
+                loadingBarElement.style.width = '100%';
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    mainContent.classList.add('show');
+                }, 1000);
+            }
+        }
+        
+        window.addEventListener('load', function() {
+            typeWriterLoader();
+        });
+    </script>
+</body>
+</html>
